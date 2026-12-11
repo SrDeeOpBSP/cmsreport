@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CMS Report Viewing Procedure • SECR BSP Division</title>
+<title>विद्युत् परिचालन विभाग, बिलासपुर • CMS Report Viewing Procedure</title>
 <style>
   :root {
     --primary: #0b2545;
     --primary-mid: #134074;
     --accent: #0284c7;
     --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 50%, #e2e8f0 100%);
-    --card-bg: rgba(255, 255, 255, 0.96);
+    --card-bg: rgba(255, 255, 255, 0.97);
     --item-bg: #ffffff;
     --item-hover: #f0f9ff;
     --path-bg: #f1f5f9;
@@ -25,20 +25,20 @@
     --primary-mid: #0284c7;
     --accent: #38bdf8;
     --bg-gradient: radial-gradient(circle at top right, #1e293b 0%, #0f172a 55%, #090d16 100%);
-    --card-bg: rgba(30, 41, 59, 0.92);
+    --card-bg: rgba(30, 41, 59, 0.94);
     --item-bg: #1e293b;
     --item-hover: #26354d;
     --path-bg: #0f172a;
     --text: #f1f5f9;
     --text-muted: #94a3b8;
-    --border: rgba(148, 163, 184, 0.18);
+    --border: rgba(148, 163, 184, 0.22);
     --shadow-card: 0 16px 36px -6px rgba(0, 0, 0, 0.45);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
     background: var(--bg-gradient);
     background-attachment: fixed;
     color: var(--text);
@@ -47,20 +47,21 @@
     transition: background 0.3s ease, color 0.3s ease;
   }
 
+  /* Clean Top Sticky Header */
   header {
     background: linear-gradient(120deg, #06162d 0%, #0f3460 55%, #164e87 100%);
     color: #fff;
-    padding: 14px 20px 10px 20px;
+    padding: 12px 20px;
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 6px 24px rgba(6, 22, 45, 0.32);
-    border-bottom: 2px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 6px 24px rgba(6, 22, 45, 0.35);
+    border-bottom: 2px solid rgba(56, 189, 248, 0.4);
   }
 
   .header-top {
     max-width: 1240px;
-    margin: 0 auto 12px auto;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -72,23 +73,23 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    cursor: pointer;
   }
 
   .rail-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(2, 132, 199, 0.15));
     border: 1px solid rgba(56, 189, 248, 0.45);
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    font-size: 1.25rem;
   }
 
   .header-title {
-    font-size: 1.18rem;
+    font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: 0.4px;
     line-height: 1.2;
@@ -98,7 +99,7 @@
   }
 
   .header-sub {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: #cbd5e1;
     font-weight: 500;
   }
@@ -107,6 +108,22 @@
     display: flex;
     align-items: center;
     gap: 10px;
+  }
+
+  .home-pill-btn {
+    background: rgba(56, 189, 248, 0.2);
+    color: #e0f2fe;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .home-pill-btn:hover {
+    background: rgba(56, 189, 248, 0.35);
+    color: #fff;
   }
 
   .badge {
@@ -133,42 +150,10 @@
   }
   .theme-btn:hover { background: rgba(255, 255, 255, 0.26); }
 
-  nav.index-bar {
-    max-width: 1240px;
-    margin: 0 auto;
-    display: flex;
-    overflow-x: auto;
-    gap: 7px;
-    padding-bottom: 6px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(56, 189, 248, 0.5) transparent;
-  }
-  nav.index-bar::-webkit-scrollbar { height: 4px; }
-  nav.index-bar::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.5); border-radius: 4px; }
-
-  .nav-btn {
-    background: rgba(255, 255, 255, 0.1);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    padding: 6px 13px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-  }
-  .nav-btn:hover { background: rgba(255, 255, 255, 0.22); color: #fff; transform: translateY(-1px); }
-  .nav-btn.active {
-    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-    color: #ffffff;
-    border-color: #7dd3fc;
-    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.45);
-  }
-
+  /* Main Container */
   main {
     max-width: 1240px;
-    margin: 24px auto;
+    margin: 22px auto;
     padding: 0 16px 54px 16px;
   }
 
@@ -183,6 +168,130 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* Decorative Railway Banner Above CMS Reports Directory */
+  .railway-banner {
+    background: linear-gradient(135deg, #091d36 0%, #103766 50%, #0b294d 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 14px 32px -6px rgba(9, 29, 54, 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .railway-banner::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .banner-center {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    margin-bottom: 18px;
+  }
+
+  .banner-rly {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.6px;
+    line-height: 1.3;
+  }
+
+  .banner-div {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #7dd3fc;
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+
+  .banner-dept {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fde047;
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+
+  .mission-pill {
+    display: inline-block;
+    margin-top: 12px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(234, 88, 12, 0.3));
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    color: #fef3c7;
+    padding: 6px 20px;
+    border-radius: 30px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .banner-credits {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .credit-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 12px 18px;
+    min-width: 270px;
+    flex: 1;
+    max-width: 440px;
+  }
+
+  .credit-left {
+    text-align: left;
+    border-left: 4px solid #38bdf8;
+  }
+
+  .credit-right {
+    text-align: right;
+    border-right: 4px solid #fbbf24;
+    margin-left: auto;
+  }
+
+  .credit-role-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 3px;
+  }
+  .credit-right .credit-role-tag {
+    color: #fde047;
+  }
+
+  .credit-name {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.35;
+  }
+
+  .credit-desig {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    margin-top: 2px;
+  }
+
+  /* Index Container */
   .index-card {
     background: var(--card-bg);
     backdrop-filter: blur(12px);
@@ -204,7 +313,7 @@
   }
 
   .index-card h1 {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     color: var(--primary);
     font-weight: 800;
     letter-spacing: -0.3px;
@@ -248,11 +357,19 @@
     font-size: 0.95rem;
   }
 
+  /* Filter Pills with Hover Dropdown (Only Report Names) */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 22px;
+    position: relative;
+    z-index: 50;
+  }
+
+  .filter-dropdown-wrap {
+    position: relative;
+    display: inline-block;
   }
 
   .filter-chip {
@@ -265,15 +382,99 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
-  .filter-chip:hover { border-color: var(--accent); color: var(--text); }
+  .filter-chip:hover,
+  .filter-dropdown-wrap:hover .filter-chip {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--item-hover);
+  }
   .filter-chip.active {
     background: linear-gradient(135deg, #0f3460 0%, #0284c7 100%);
-    color: #fff;
+    color: #fff !important;
     border-color: transparent;
     box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
   }
+  .caret {
+    font-size: 0.72rem;
+    opacity: 0.8;
+  }
 
+  .filter-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 290px;
+    max-width: 350px;
+    max-height: 360px;
+    overflow-y: auto;
+    background: var(--item-bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: 0 18px 36px -6px rgba(11, 37, 69, 0.28);
+    padding: 6px;
+    z-index: 500;
+  }
+
+  .filter-dropdown-wrap:hover .filter-dropdown-menu {
+    display: block;
+    animation: fadeDrop 0.16s ease-out;
+  }
+
+  .filter-dropdown-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 8px;
+  }
+
+  @keyframes fadeDrop {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dropdown-header {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--accent);
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .dropdown-report-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s, padding-left 0.15s;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .dropdown-report-item:last-child { border-bottom: none; }
+  .dropdown-report-item:hover {
+    background: var(--item-hover);
+    padding-left: 14px;
+  }
+
+  .dr-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .dropdown-report-item:hover .dr-title {
+    color: var(--accent);
+  }
+
+  /* Index Grid Cards */
   .index-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -349,6 +550,7 @@
     word-break: break-word;
   }
 
+  /* Procedure Detail Card */
   .procedure-card {
     background: var(--card-bg);
     backdrop-filter: blur(12px);
@@ -357,6 +559,21 @@
     box-shadow: var(--shadow-card);
     border: 1px solid var(--border);
     border-top: 5px solid var(--card-accent, #0284c7);
+  }
+
+  /* Department Header shown at top of EVERY procedure page */
+  .proc-dept-banner {
+    text-align: center;
+    background: linear-gradient(135deg, #091d36 0%, #103766 100%);
+    color: #fde047;
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 4px 12px rgba(9, 29, 54, 0.2);
   }
 
   .proc-header {
@@ -598,12 +815,20 @@
     display: none;
   }
 
-  @media (max-width: 640px) {
-    header { padding: 12px 14px 8px 14px; }
+  @media (max-width: 680px) {
+    header { padding: 10px 14px; }
+    .railway-banner { padding: 18px 16px; }
+    .banner-rly { font-size: 1.35rem; }
+    .banner-div { font-size: 1.12rem; }
+    .banner-dept { font-size: 1.08rem; }
+    .credit-box { max-width: 100%; min-width: 100%; }
+    .credit-right { text-align: left; border-right: 1px solid rgba(255,255,255,0.16); border-left: 4px solid #fbbf24; }
+    .proc-dept-banner { font-size: 1.05rem; padding: 8px 12px; }
     .index-card, .procedure-card { padding: 16px; border-radius: 12px; }
     .index-card h1 { font-size: 1.32rem; }
     .proc-header h2 { font-size: 1.15rem; }
     .search-wrapper { min-width: 100%; }
+    .filter-dropdown-menu { min-width: 260px; max-width: 90vw; }
   }
 </style>
 </head>
@@ -611,7 +836,7 @@
 
 <header>
   <div class="header-top">
-    <div class="brand-area">
+    <div class="brand-area" onclick="openSectionById('index')" title="Back to Index">
       <div class="rail-icon">&#128646;</div>
       <div>
         <div class="header-title">CMS REPORT VIEWING PROCEDURE</div>
@@ -619,38 +844,45 @@
       </div>
     </div>
     <div class="header-actions">
+      <button class="home-pill-btn" onclick="openSectionById('index')">&#128209; INDEX</button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">&#127769; Dark Mode</button>
       <span class="badge">SECR &bull; BSP DIVISION</span>
     </div>
   </div>
-  <nav class="index-bar" id="topNav">
-    <button class="nav-btn active" onclick="openSection('index', this)">&#128209; INDEX</button>
-    <button class="nav-btn" onclick="openSection('sec1', this)">1. Crew Working Hours</button>
-    <button class="nav-btn" onclick="openSection('sec2', this)">2. Pre-Departure Detention (PDD) Exceeding 2 Hours</button>
-    <button class="nav-btn" onclick="openSection('sec3', this)">3. Post-Arrival Detention (PAD) Exceeding 1 Hour</button>
-    <button class="nav-btn" onclick="openSection('sec4', this)">4. Crew Working (Full/Partial)</button>
-    <button class="nav-btn" onclick="openSection('sec5', this)">5. Co-Pilot Working</button>
-    <button class="nav-btn" onclick="openSection('sec6', this)">6. REFT &amp; PME Due</button>
-    <button class="nav-btn" onclick="openSection('sec7', this)">7. Running Room Complaints Open</button>
-    <button class="nav-btn" onclick="openSection('sec8', this)">8. Manual Sign On / Sign Off</button>
-    <button class="nav-btn" onclick="openSection('sec9', this)">9. Breach of Rest (BOR)</button>
-    <button class="nav-btn" onclick="openSection('sec10', this)">10. 3 &amp; 4 Continuous Night Duty</button>
-    <button class="nav-btn" onclick="openSection('sec11', this)">11. WOR &amp; WR TO WOR</button>
-    <button class="nav-btn" onclick="openSection('sec12', this)">12. PR Due in Last 3 Months</button>
-    <button class="nav-btn" onclick="openSection('sec13', this)">13. Crew Accountal</button>
-    <button class="nav-btn" onclick="openSection('sec14', this)">14. Crew Availability</button>
-    <button class="nav-btn" onclick="openSection('sec15', this)">15. Crew Non-Run / Casualty Detail</button>
-    <button class="nav-btn" onclick="openSection('sec16', this)">16. LR Report</button>
-  </nav>
 </header>
 
 <main>
   <section id="index" class="page-section active">
+
+    <!-- Decorative Banner just above CMS Reports Directory -->
+    <div class="railway-banner">
+      <div class="banner-center">
+        <div class="banner-rly">दक्षिण पूर्व मध्य रेलवे</div>
+        <div class="banner-div">बिलासपुर मंडल</div>
+        <div class="banner-dept">विद्युत् परिचालन विभाग</div>
+        <div class="mission-pill">Our Mission: Smooth Train Operation</div>
+      </div>
+
+      <div class="banner-credits">
+        <div class="credit-box credit-left">
+          <div class="credit-role-tag">अवधारणा</div>
+          <div class="credit-name">श्री शशांक कोस्टा</div>
+          <div class="credit-desig">वरिष्ठ मंडल अभियंता (परिचालन), बिलासपुर</div>
+        </div>
+
+        <div class="credit-box credit-right">
+          <div class="credit-role-tag">पहल व क्रियान्वयन</div>
+          <div class="credit-name">श्री राजीव सोनी</div>
+          <div class="credit-desig">सहायक मंडल विद्युत् अभियंता (परिचालन), बिलासपुर</div>
+        </div>
+      </div>
+    </div>
+
     <div class="index-card">
       <div class="hero-header">
         <div>
           <h1>CMS Reports Directory</h1>
-          <p class="subtitle">Select any card below or filter by CMS module and report name.</p>
+          <p class="subtitle">Hover on any category pill to preview its reports, click a pill to filter cards, or select any card below.</p>
         </div>
         <div class="search-wrapper">
           <span class="search-icon">&#128269;</span>
@@ -659,17 +891,115 @@
       </div>
 
       <div class="filter-bar" id="filterBar">
-        <button class="filter-chip active" onclick="setModuleFilter('ALL', this)">All (16)</button>
-        <button class="filter-chip" onclick="setModuleFilter('MANAGE', this)">MANAGE</button>
-        <button class="filter-chip" onclick="setModuleFilter('RUN', this)">RUN</button>
-        <button class="filter-chip" onclick="setModuleFilter('RB-MONITORING', this)">RB-MONITORING</button>
-        <button class="filter-chip" onclick="setModuleFilter('RB-SAFETY', this)">RB-SAFETY</button>
-        <button class="filter-chip" onclick="setModuleFilter('CREW', this)">CREW</button>
-        <button class="filter-chip" onclick="setModuleFilter('RUNNING ROOM', this)">RUNNING ROOM</button>
-        <button class="filter-chip" onclick="setModuleFilter('BIODATA', this)">BIODATA</button>
-        <button class="filter-chip" onclick="setModuleFilter('TOP VIEWED', this)">TOP VIEWED</button>
-        <button class="filter-chip" onclick="setModuleFilter('NON-RUN', this)">NON-RUN</button>
-        <button class="filter-chip" onclick="setModuleFilter('LR/PR', this)">LR/PR</button>
+        
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip active" onclick="setModuleFilter('ALL', this)">All (16) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">ALL CMS REPORTS (16)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec1')"><span class="dr-title">1. Crew Working Hours – Less Than 4 Hours or More Than 12 Hours</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec2')"><span class="dr-title">2. Pre-Departure Detention (PDD) Exceeding 2 Hours</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec3')"><span class="dr-title">3. Post-Arrival Detention (PAD) Exceeding 1 Hour</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec4')"><span class="dr-title">4. Crew Working (Full/Partial)</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec5')"><span class="dr-title">5. Co-Pilot Working</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec6')"><span class="dr-title">6. REFT &amp; PME Due</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec7')"><span class="dr-title">7. Running Room Complaints Open</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec8')"><span class="dr-title">8. Manual Sign On / Sign Off</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec9')"><span class="dr-title">9. Breach of Rest (BOR)</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec10')"><span class="dr-title">10. 3 &amp; 4 Continuous Night Duty</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec11')"><span class="dr-title">11. WOR &amp; WR TO WOR</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec12')"><span class="dr-title">12. PR Due in Last 3 Months</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec13')"><span class="dr-title">13. Crew Accountal</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec14')"><span class="dr-title">14. Crew Availability</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec15')"><span class="dr-title">15. Crew Non-Run / Casualty Detail</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec16')"><span class="dr-title">16. LR Report</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('MANAGE', this)">MANAGE (3) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">MANAGE REPORTS (3)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec1')"><span class="dr-title">1. Crew Working Hours – Less Than 4 Hours or More Than 12 Hours</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec10')"><span class="dr-title">10. 3 &amp; 4 Continuous Night Duty</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec11')"><span class="dr-title">11. WOR &amp; WR TO WOR</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('RUN', this)">RUN (3) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">RUN REPORTS (3)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec2')"><span class="dr-title">2. Pre-Departure Detention (PDD) Exceeding 2 Hours</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec3')"><span class="dr-title">3. Post-Arrival Detention (PAD) Exceeding 1 Hour</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec14')"><span class="dr-title">14. Crew Availability</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('RB-MONITORING', this)">RB-MONITORING (2) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">RB-MONITORING REPORTS (2)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec4')"><span class="dr-title">4. Crew Working (Full/Partial)</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec5')"><span class="dr-title">5. Co-Pilot Working</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('RB-SAFETY', this)">RB-SAFETY (2) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">RB-SAFETY REPORTS (2)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec9')"><span class="dr-title">9. Breach of Rest (BOR)</span></div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec12')"><span class="dr-title">12. PR Due in Last 3 Months</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('CREW', this)">CREW (1) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">CREW REPORTS (1)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec6')"><span class="dr-title">6. REFT &amp; PME Due</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('RUNNING ROOM', this)">RUNNING ROOM (1) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">RUNNING ROOM REPORTS (1)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec7')"><span class="dr-title">7. Running Room Complaints Open</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('BIODATA', this)">BIODATA (1) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">BIODATA REPORTS (1)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec8')"><span class="dr-title">8. Manual Sign On / Sign Off</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('TOP VIEWED', this)">TOP VIEWED (1) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">TOP VIEWED REPORTS (1)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec13')"><span class="dr-title">13. Crew Accountal</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('NON-RUN', this)">NON-RUN (1) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">NON-RUN REPORTS (1)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec15')"><span class="dr-title">15. Crew Non-Run / Casualty Detail</span></div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown-wrap">
+          <button class="filter-chip" onclick="setModuleFilter('LR/PR', this)">LR/PR (1) <span class="caret">&#9662;</span></button>
+          <div class="filter-dropdown-menu">
+            <div class="dropdown-header">LR/PR REPORTS (1)</div>
+            <div class="dropdown-report-item" onclick="event.stopPropagation(); openSectionById('sec16')"><span class="dr-title">16. LR Report</span></div>
+          </div>
+        </div>
       </div>
 
       <div class="index-grid" id="indexGrid">
@@ -826,12 +1156,15 @@
   <!-- ==================== SEC1 ==================== -->
   <section id="sec1" class="page-section" style="--card-accent: #2563eb; --pill-bg: #dbeafe; --pill-txt: #1d4ed8;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">MANAGE MODULE</span>
           <h2>1. Crew Working Hours – Less Than 4 Hours or More Than 12 Hours</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -869,7 +1202,6 @@
         </div>
 
 
-
       </div>
 
       <div class="footer-nav">
@@ -883,12 +1215,15 @@
   <!-- ==================== SEC2 ==================== -->
   <section id="sec2" class="page-section" style="--card-accent: #0d9488; --pill-bg: #ccfbf1; --pill-txt: #0f766e;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RUN MODULE</span>
           <h2>2. Pre-Departure Detention (PDD) Exceeding 2 Hours</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -938,12 +1273,15 @@
   <!-- ==================== SEC3 ==================== -->
   <section id="sec3" class="page-section" style="--card-accent: #0d9488; --pill-bg: #ccfbf1; --pill-txt: #0f766e;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RUN MODULE</span>
           <h2>3. Post-Arrival Detention (PAD) Exceeding 1 Hour</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -993,12 +1331,15 @@
   <!-- ==================== SEC4 ==================== -->
   <section id="sec4" class="page-section" style="--card-accent: #7c3aed; --pill-bg: #ede9fe; --pill-txt: #6d28d9;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RB-MONITORING MODULE</span>
           <h2>4. Crew Working (Full/Partial)</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1047,12 +1388,15 @@
   <!-- ==================== SEC5 ==================== -->
   <section id="sec5" class="page-section" style="--card-accent: #7c3aed; --pill-bg: #ede9fe; --pill-txt: #6d28d9;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RB-MONITORING MODULE</span>
           <h2>5. Co-Pilot Working</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1102,12 +1446,15 @@
   <!-- ==================== SEC6 ==================== -->
   <section id="sec6" class="page-section" style="--card-accent: #d97706; --pill-bg: #fef3c7; --pill-txt: #b45309;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">CREW MODULE</span>
           <h2>6. REFT &amp; PME Due</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1157,12 +1504,15 @@
   <!-- ==================== SEC7 ==================== -->
   <section id="sec7" class="page-section" style="--card-accent: #059669; --pill-bg: #d1fae5; --pill-txt: #047857;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RUNNING ROOM MODULE</span>
           <h2>7. Running Room Complaints Open</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1213,12 +1563,15 @@
   <!-- ==================== SEC8 ==================== -->
   <section id="sec8" class="page-section" style="--card-accent: #4f46e5; --pill-bg: #e0e7ff; --pill-txt: #4338ca;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">BIODATA MODULE</span>
           <h2>8. Manual Sign On / Sign Off</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1235,6 +1588,7 @@
       </div>
 
       <div class="screenshot-gallery">
+
                 <!-- Image 2 (sec8) -->
         <div class="screenshot-item">
           <div class="screenshot-header">
@@ -1266,12 +1620,15 @@
   <!-- ==================== SEC9 ==================== -->
   <section id="sec9" class="page-section" style="--card-accent: #e11d48; --pill-bg: #ffe4e6; --pill-txt: #be123c;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RB-SAFETY MODULE</span>
           <h2>9. Breach of Rest (BOR)</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1321,12 +1678,15 @@
   <!-- ==================== SEC10 ==================== -->
   <section id="sec10" class="page-section" style="--card-accent: #2563eb; --pill-bg: #dbeafe; --pill-txt: #1d4ed8;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">MANAGE MODULE</span>
           <h2>10. 3 &amp; 4 Continuous Night Duty</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1375,12 +1735,15 @@
   <!-- ==================== SEC11 ==================== -->
   <section id="sec11" class="page-section" style="--card-accent: #2563eb; --pill-bg: #dbeafe; --pill-txt: #1d4ed8;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">MANAGE MODULE</span>
           <h2>11. WOR &amp; WR TO WOR</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1429,12 +1792,15 @@
   <!-- ==================== SEC12 ==================== -->
   <section id="sec12" class="page-section" style="--card-accent: #e11d48; --pill-bg: #ffe4e6; --pill-txt: #be123c;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RB-SAFETY MODULE</span>
           <h2>12. PR Due in Last 3 Months</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1483,12 +1849,15 @@
   <!-- ==================== SEC13 ==================== -->
   <section id="sec13" class="page-section" style="--card-accent: #db2777; --pill-bg: #fce7f3; --pill-txt: #be185d;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">TOP VIEWED MODULE</span>
           <h2>13. Crew Accountal</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1537,12 +1906,15 @@
   <!-- ==================== SEC14 ==================== -->
   <section id="sec14" class="page-section" style="--card-accent: #0d9488; --pill-bg: #ccfbf1; --pill-txt: #0f766e;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">RUN MODULE</span>
           <h2>14. Crew Availability</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1591,12 +1963,15 @@
   <!-- ==================== SEC15 ==================== -->
   <section id="sec15" class="page-section" style="--card-accent: #ea580c; --pill-bg: #ffedd5; --pill-txt: #c2410c;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">NON-RUN MODULE</span>
           <h2>15. Crew Non-Run / Casualty Detail</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1645,12 +2020,15 @@
   <!-- ==================== SEC16 ==================== -->
   <section id="sec16" class="page-section" style="--card-accent: #0284c7; --pill-bg: #e0f2fe; --pill-txt: #0369a1;">
     <div class="procedure-card">
+      <!-- Har Procedure page ke top par dikhne wala title -->
+      <div class="proc-dept-banner">विद्युत् परिचालन विभाग, बिलासपुर</div>
+
       <div class="proc-header">
         <div>
           <span class="module-pill">LR/PR MODULE</span>
           <h2>16. LR Report</h2>
         </div>
-        <button class="back-btn" onclick="openSectionById('index')">&larr; All Procedures</button>
+        <button class="back-btn" onclick="openSectionById('index')">&larr; Index</button>
       </div>
 
       <div class="steps-box">
@@ -1711,26 +2089,21 @@
     document.getElementById('themeBtn').innerHTML = isDark ? '&#9728;&#65039; Light Mode' : '&#127769; Dark Mode';
   }
 
-  function openSection(id, btn) {
+  function openSection(id) {
     document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    if (btn) {
-      btn.classList.add('active');
-      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openSectionById(id) {
-    const idx = sectionOrder.indexOf(id);
-    openSection(id, document.querySelectorAll('#topNav .nav-btn')[idx]);
+    openSection(id);
   }
 
+  // Click karne par hi neeche ke cards filter honge (hover karne par nahi)
   function setModuleFilter(mod, chipBtn) {
     currentModule = mod;
     document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-    chipBtn.classList.add('active');
+    if (chipBtn) chipBtn.classList.add('active');
     filterReports();
   }
 
